@@ -1,0 +1,27 @@
+{
+  "auction_close_start": {
+    "prefix": "auction_close_start",
+    "body": "auction_close_start()",
+    "description": "Auction Close \u00b7 Drive a single-item ascending auction with a reserve, strictly increasing bids and a settlement handoff."
+  },
+  "auction_close_step": {
+    "prefix": "auction_close_step",
+    "body": "auction_close_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Auction Close \u00b7 Drive a single-item ascending auction with a reserve, strictly increasing bids and a settlement handoff."
+  },
+  "auction_close_command": {
+    "prefix": "auction_close_command",
+    "body": "auction_close_command(${1:snapshot})",
+    "description": "Auction Close \u00b7 Drive a single-item ascending auction with a reserve, strictly increasing bids and a settlement handoff."
+  },
+  "auction_close_replay": {
+    "prefix": "auction_close_replay",
+    "body": "auction_close_replay(${1:events}, ${2:values})",
+    "description": "Auction Close \u00b7 Drive a single-item ascending auction with a reserve, strictly increasing bids and a settlement handoff."
+  },
+  "Import auction_close": {
+    "prefix": "use_auction_close",
+    "body": "use vendor::auction_close::auction_close;",
+    "description": "Import the installed Auction Close module"
+  }
+}

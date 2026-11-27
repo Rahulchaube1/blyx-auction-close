@@ -1,0 +1,28 @@
+{
+  "name": "blyx-auction-close",
+  "displayName": "Auction Close for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Drive a single-item ascending auction with a reserve, strictly increasing bids and a settlement handoff.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/auction_close.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-auction-close.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
