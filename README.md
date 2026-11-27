@@ -1,10 +1,12 @@
 # Auction Close
 
-![Package logo](vendor/auction_close/assets/logo.png)
+![Australian pelican](vendor/auction_close/assets/logo.png)
 
 Drive a single-item ascending auction with a reserve, strictly increasing bids and a settlement handoff.
 
-Commerce and fulfillment · framework · 0.1.1
+Commerce and fulfillment · framework · 0.1.2
+
+Framework bird: Australian pelican.
 
 ## Drive the workflow
 
@@ -38,10 +40,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo auction_close@0.1.1
+nest demo auction_close@0.1.2
 blyxc native-run auction_close-demo/main.blyx
 ```
 
-Install with `nest add auction_close@0.1.1` and import `vendor::auction_close::auction_close`.
+Install with `nest add auction_close@0.1.2` and import `vendor::auction_close::auction_close`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

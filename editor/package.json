@@ -2,7 +2,7 @@
   "name": "blyx-auction-close",
   "displayName": "Auction Close for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Drive a single-item ascending auction with a reserve, strictly increasing bids and a settlement handoff.",
   "license": "MIT",
   "engines": {
