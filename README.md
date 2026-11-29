@@ -8,6 +8,9 @@ Commerce and fulfillment · framework · 0.1.2
 
 Framework bird: Australian pelican.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-auction-close](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-auction-close.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-auction-close)
+
 ## Drive the workflow
 
 Start with `auction_close_start()`. For each event call `auction_close_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `auction_close_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
