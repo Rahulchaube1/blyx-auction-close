@@ -1,0 +1,63 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use auction_close;
+
+pub fn auction_close_verify_install() -> i64 {
+    let mut state = auction_close_start();
+    state = auction_close_step(state, "open", 20.0);
+    if (auction_close_command(state)) != "set_reserve" { return 1; }
+    state = auction_close_step(state, "bid", 19.0);
+    if (auction_close_command(state)) != "reject" { return 2; }
+    state = auction_close_step(state, "bid", 20.0);
+    if (auction_close_command(state)) != "accept_bid" { return 3; }
+    state = auction_close_step(state, "bid", 23.0);
+    if (auction_close_command(state)) != "replace_high_bid" { return 4; }
+    state = auction_close_step(state, "close", 0.0);
+    if (auction_close_command(state)) != "invoice_winner" { return 5; }
+    state = auction_close_step(state, "paid", 23.0);
+    if (auction_close_command(state)) != "release_item" { return 6; }
+    if (len(auction_close_step([], "bad", 0.0))) != 0 { return 7; }
+    if (auction_close_command(auction_close_step(auction_close_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(auction_close_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "open");
+    events = args_push(events, "bid");
+    events = args_push(events, "bid");
+    events = args_push(events, "close");
+    events = args_push(events, "paid");
+    if (auction_close_command(auction_close_replay(events, [20, 20, 23, 0, 23]))) != "release_item" { return 10; }
+    let branch_0 = auction_close_step([0, 0, 0], "open", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && auction_close_command(branch_0) == "set_reserve") != true { return 11; }
+    let branch_1 = auction_close_step([1, 0, 0], "bid", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && auction_close_command(branch_1) == "accept_bid") != true { return 12; }
+    let branch_2 = auction_close_step([2, 0, 0], "bid", 1.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 1.0 && auction_close_command(branch_2) == "replace_high_bid") != true { return 13; }
+    let branch_3 = auction_close_step([1, 0, 0], "close", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && auction_close_command(branch_3) == "unsold") != true { return 14; }
+    let branch_4 = auction_close_step([2, 0, 0], "close", 0.0);
+    if (at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && auction_close_command(branch_4) == "invoice_winner") != true { return 15; }
+    let branch_5 = auction_close_step([4, 0, 0], "paid", 0.0);
+    if (at(branch_5, 0) == 3.0 && at(branch_5, 1) == 0.0 && auction_close_command(branch_5) == "release_item") != true { return 16; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn auction_close_check_name(code: i64) -> str {
+    if code == 1 { return "open 20.0: set_reserve"; }
+    if code == 2 { return "bid 19.0: reject"; }
+    if code == 3 { return "bid 20.0: accept_bid"; }
+    if code == 4 { return "bid 23.0: replace_high_bid"; }
+    if code == 5 { return "close 0.0: invoice_winner"; }
+    if code == 6 { return "paid 23.0: release_item"; }
+    if code == 7 { return "len(auction_close_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "auction_close_command(auction_close_step(auction_close_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(auction_close_replay(args_new(), [1]))"; }
+    if code == 10 { return "auction_close_command(auction_close_replay(events, [20, 20, 23, 0, 23]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && auction_close_command(branch_0) == \"set_reserve\""; }
+    if code == 12 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && auction_close_command(branch_1) == \"accept_bid\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 1.0 && auction_close_command(branch_2) == \"replace_high_bid\""; }
+    if code == 14 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && auction_close_command(branch_3) == \"unsold\""; }
+    if code == 15 { return "at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && auction_close_command(branch_4) == \"invoice_winner\""; }
+    if code == 16 { return "at(branch_5, 0) == 3.0 && at(branch_5, 1) == 0.0 && auction_close_command(branch_5) == \"release_item\""; }
+    ""
+}
