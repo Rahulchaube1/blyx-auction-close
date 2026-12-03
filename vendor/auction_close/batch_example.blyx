@@ -1,0 +1,13 @@
+use std::cli;
+use auction_close;
+use batch;
+
+fn main() {
+    let first = auction_close_replay_chunk(auction_close_start(), args_push(args_push(args_new(), "open"), "unrecognized"), [20.0, 0]);
+    let checkpoint = auction_close_resume(first);
+    let tail = auction_close_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "bid"), "bid"), "close"), "paid"), [20.0, 23.0, 0.0, 23.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(auction_close_command(checkpoint));
+    println!(auction_close_command(auction_close_resume(tail)));
+}
